@@ -224,7 +224,7 @@ services:
   mailpit:
     <<: *restart
     container_name: mailpit
-    image: axllent/mailpit:v1.34.0
+    image: axllent/mailpit:v1.34.1
     profiles: [mail]
     environment:
       MP_DATABASE: /data/mailpit.db
@@ -407,7 +407,7 @@ services:
   loki:
     <<: *restart
     container_name: loki
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     profiles: [observability]
     command: ["-config.file=/etc/loki/config.yaml"]
     ports:
@@ -436,7 +436,7 @@ services:
   grafana:
     <<: *restart
     container_name: grafana
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.0
     profiles: [observability]
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
