@@ -41,7 +41,7 @@ services:
   pgadmin:
     <<: *restart
     container_name: pgadmin
-    image: dpage/pgadmin4:9.19
+    image: dpage/pgadmin4:9.20
     profiles: [postgres]
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@example.com}
@@ -88,7 +88,7 @@ services:
   redisinsight:
     <<: *restart
     container_name: redisinsight
-    image: redis/redisinsight:3.10.2
+    image: redis/redisinsight:3.12.0
     profiles: [redis]
     environment:
       RI_REDIS_HOST: redis
@@ -224,7 +224,7 @@ services:
   mailpit:
     <<: *restart
     container_name: mailpit
-    image: axllent/mailpit:v1.34.0
+    image: axllent/mailpit:v1.35.1
     profiles: [mail]
     environment:
       MP_DATABASE: /data/mailpit.db
@@ -361,7 +361,7 @@ services:
   keycloak:
     <<: *restart
     container_name: keycloak
-    image: quay.io/keycloak/keycloak:26.8.2
+    image: quay.io/keycloak/keycloak:26.8.3
     profiles: [keycloak]
     command: ["start-dev", "--import-realm"]
     environment:
@@ -386,7 +386,7 @@ services:
   prometheus:
     <<: *restart
     container_name: prometheus
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     profiles: [observability]
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -407,7 +407,7 @@ services:
   loki:
     <<: *restart
     container_name: loki
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     profiles: [observability]
     command: ["-config.file=/etc/loki/config.yaml"]
     ports:
@@ -420,7 +420,7 @@ services:
   alloy:
     <<: *restart
     container_name: alloy
-    image: grafana/alloy:v1.22.0
+    image: grafana/alloy:v1.23.0
     profiles: [observability]
     command: ["run", "--server.http.listen-addr=0.0.0.0:12345", "--storage.path=/var/lib/alloy/data", "/etc/alloy/config.alloy"]
     ports:
@@ -436,7 +436,7 @@ services:
   grafana:
     <<: *restart
     container_name: grafana
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.0
     profiles: [observability]
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
